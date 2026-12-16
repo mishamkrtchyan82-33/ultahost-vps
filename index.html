@@ -3,438 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ultahost — VPS Hosting Built for Extreme Speed</title>
+  <title>Ultahost — VPS Hosting Extreme Speed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script src="s"></script>
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Top Announcement Bar -->
-    <div class="top-bar">
-      <div class="container top-bar-inner">
-        <p class="promo-text">Hosting Flash Sale: Get 40% OFF all hosting services for a limited time!</p>
-        <div class="top-bar-links">
-          <a href="#contact" class="top-link" data-modal="contact">Contact Us</a>
-          <a href="#kb" class="top-link" data-modal="kb">Knowledge Base</a>
+  <!-- Top Announcement Bar -->
+  <div class="promo-bar">
+    <div class="container promo-inner">
+      <p>Hosting Flash Sale: Get 40% OFF all hosting services for a limited time</p>
+      <button type="button" class="promo-claim-btn" id="claimOfferBtn">Claim Offer →</button>
+    </div>
+  </div>
 
-          <!-- Currency Selector -->
-          <div class="top-dropdown" id="currencyDropdown">
-            <button type="button" class="top-dropdown-btn" aria-expanded="false">
-              <span id="selectedCurrency">US Dollar $</span>
-            </button>
-            <div class="top-dropdown-menu">
-              <button type="button" data-value="US Dollar $">US Dollar $</button>
-              <button type="button" data-value="Euro €">Euro €</button>
-              <button type="button" data-value="British Pound £">British Pound £</button>
-              <button type="button" data-value="Armenian Dram ֏">Armenian Dram ֏</button>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="Ultahost Home">
+        <svg width="42" height="28" viewBox="0 0 42 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="uhGrad" x1="2" y1="2" x2="36" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="55%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <!-- Left U monogram -->
+          <path d="M3 4H8.2V15.5C8.2 18.8 10.6 21 13.8 21C15.6 21 17 20.1 17.6 18.7V4H22.4V20.5C22.4 23.6 20 25.5 16.8 25.5H14.5V22.4H16.2C17.1 22.4 17.6 21.9 17.6 21.1V20.4C16.2 21.7 14.3 22.4 12.2 22.4C6.8 22.4 3 18.9 3 14.4V4Z" fill="url(#uhGrad)" />
+          <!-- Right H monogram -->
+          <path d="M24.8 4H29.6V12.2H34.2V4H39V24.5H34.2V15.8H29.6V24.5H24.8V4Z" fill="url(#uhGrad)" />
+          <!-- Center bridge bar with three dots -->
+          <rect x="16.5" y="12.2" width="14.5" height="3.2" rx="1.6" fill="#38BDF8" />
+          <circle cx="20.2" cy="13.8" r="0.85" fill="#0F172A" />
+          <circle cx="23.8" cy="13.8" r="0.85" fill="#0F172A" />
+          <circle cx="27.4" cy="13.8" r="0.85" fill="#0F172A" />
+        </svg>
+        <span class="brand-name">Ultahost</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#plans">VPS Plans</a>
+        <a href="#performance">Performance</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="contactBtn">Contact Us</button>
+        <button type="button" class="btn btn-primary" id="getStartedNavBtn">Get Started</button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="sparkle">✦</span> AI Powered
+        </div>
+        <h1 class="hero-title">
+          VPS hosting<br />
+          <span class="gradient-text">extreme speed</span>
+        </h1>
+        <p class="hero-subtitle">
+          Experience up to 20x faster page loads with dedicated resources,
+          Enterprise NVMe storage and ultra-low latency worldwide.
+        </p>
+
+        <div class="price-box">
+          <span class="price-label">From</span>
+          <span class="price-amount">$5.52</span>
+          <span class="price-period">/mo</span>
+          <span class="save-badge">✦ Save 40%</span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#plans" class="btn btn-primary btn-lg">View VPS Plans →</a>
+          <button type="button" class="btn btn-outline btn-lg" id="heroGetStartedBtn">
+            ✓ Get started
+          </button>
+        </div>
+        <ul class="trust-list">
+          <li><span class="check-icon">✓</span> 99.99% uptime guarantee</li>
+          <li><span class="check-icon">✓</span> Free real-time snapshots</li>
+          <li><span class="check-icon">✓</span> Free DDoS protection</li>
+        </ul>
+      </div>
+
+      <!-- Right Side Interactive Server Telemetry Card -->
+      <div class="hero-visual">
+        <div class="telemetry-card">
+          <div class="telemetry-header">
+            <div class="dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="node-status">● NVMe Node #US-East-01 • Online</span>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-label">CPU Load</span>
+              <strong class="metric-value" id="cpuMetric">14%</strong>
+              <div class="bar-track"><div class="bar-fill" id="cpuBar" style="width: 14%;"></div></div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">NVMe Read</span>
+              <strong class="metric-value">6,800 MB/s</strong>
+              <div class="bar-track"><div class="bar-fill accent" style="width: 88%;"></div></div>
             </div>
           </div>
 
-          <!-- Language Selector -->
-          <div class="top-dropdown" id="langDropdown">
-            <button type="button" class="top-dropdown-btn" aria-expanded="false">
-              <span id="selectedLang">English US</span>
-            </button>
-            <div class="top-dropdown-menu">
-              <button type="button" data-value="English US">English US</button>
-              <button type="button" data-value="Español">Español</button>
-              <button type="button" data-value="Deutsch">Deutsch</button>
-              <button type="button" data-value="Հայերեն">Հայերեն</button>
-            </div>
+          <div class="spec-pills">
+            <span>AMD EPYC™</span>
+            <span>DDR5 ECC</span>
+            <span>10 Gbps Port</span>
+            <span>Root Access</span>
           </div>
+
+          <button type="button" class="btn btn-subtle full-width" id="simulateBurstBtn">
+            ⚡ Simulate Traffic Burst
+          </button>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Main Navigation -->
-    <header class="navbar">
-      <div class="container navbar-inner">
-       <a href="#" class="brand-logo" aria-label="Ultahost Home">
-<!-- Exact UH Monogram Mark -->
-<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Left U -->
-<path d="M2 3H6.2V12.5C6.2 15.2 8.2 17 10.8 17C12.1 17 13.1 16.4 13.6 15.5V3H17.6V17.5C17.6 19.6 16 21 13.8 21H12.2V18.8H13.4C14 18.8 14.4 18.4 14.4 17.8V17.4C13.3 18.4 11.9 19 10.2 19C5.6 19 2 16 2 12.2V3Z" fill="#4A89DC"/>
-<!-- Right H -->
-<path d="M19.6 3H23.6V9.8H27.4V3H31.4V19.5H27.4V12.6H23.6V19.5H19.6V3Z" fill="#4A89DC"/>
-<!-- Center Bridge Bar -->
-<rect x="13" y="10.2" width="11.5" height="2.4" rx="1.2" fill="#639EE8"/>
-</svg>
-<span class="brand-name">Ultahost</span>
-</a>
-          <!-- Custom UH Logo SVG -->
-          <svg width="28" height="24" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 2V13.5C3 17.6421 6.35786 21 10.5 21H12V17.5H10.5C8.29086 17.5 6.5 15.7091 6.5 13.5V2H3Z" fill="#3B82F6"/>
-            <path d="M15.5 2V21H19V13H22.5V21H26V2H22.5V9.5H19V2H15.5Z" fill="#3B82F6"/>
-            <rect x="8.5" y="9.5" width="11" height="3" rx="1.5" fill="#60A5FA"/>
-          </svg>
-          <span class="brand-name">Ultahost</span>
-        </a>
-
-        <!-- Desktop Menu -->
-        <nav class="nav-links" aria-label="Main Navigation">
-          <div class="nav-item has-dropdown">
-            <button type="button" class="nav-link-btn">
-              Domains
-              <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="dropdown-panel">
-              <a href="#" data-action="Register a Domain">Register a Domain</a>
-              <a href="#" data-action="Transfer Domain">Transfer Domain</a>
-              <a href="#" data-action="Free SSL Certificates">Free SSL Certificates</a>
-            </div>
-          </div>
-
-          <div class="nav-item has-dropdown">
-            <button type="button" class="nav-link-btn">
-              Hosting &amp; Servers
-              <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="dropdown-panel">
-              <a href="#" data-action="Managed VPS Hosting">Managed VPS Hosting</a>
-              <a href="#" data-action="Dedicated Servers">Dedicated Servers</a>
-              <a href="#" data-action="WordPress Hosting">WordPress Hosting</a>
-              <a href="#" data-action="VDS Hosting">VDS Hosting</a>
-            </div>
-          </div>
-
-          <div class="nav-item has-dropdown">
-            <button type="button" class="nav-link-btn">
-              Build
-              <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="dropdown-panel">
-              <a href="#" data-action="AI Website Builder">AI Website Builder</a>
-              <a href="#" data-action="E-Commerce Store">E-Commerce Store</a>
-            </div>
-          </div>
-
-          <div class="nav-item has-dropdown">
-            <button type="button" class="nav-link-btn">
-              AI Services
-              <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="dropdown-panel">
-              <a href="#" data-action="UltaAI Assistant">UltaAI Assistant</a>
-              <a href="#" data-action="GPU Cloud Nodes">GPU Cloud Nodes</a>
-            </div>
-          </div>
-
-          <div class="nav-item has-dropdown">
-            <button type="button" class="nav-link-btn">
-              Solutions
-              <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="dropdown-panel">
-              <a href="#" data-action="Agencies & Developers">Agencies &amp; Developers</a>
-              <a href="#" data-action="High-Traffic Enterprise">High-Traffic Enterprise</a>
-            </div>
-          </div>
-
-          <div class="nav-item has-dropdown">
-            <button type="button" class="nav-link-btn">
-              Partner
-              <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <div class="dropdown-panel">
-              <a href="#" data-action="Affiliate Program">Affiliate Program</a>
-              <a href="#" data-action="Reseller Hosting">Reseller Hosting</a>
-            </div>
-          </div>
-        </nav>
-
-        <!-- Right Header Actions -->
-        <div class="nav-actions">
-          <button type="button" class="ulta-ai-btn" id="ultaAiBtn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="#7C74FF"/>
-              <path d="M19 3L19.8 5.2L22 6L19.8 6.8L19 9L18.2 6.8L16 6L18.2 5.2L19 3Z" fill="#A78BFA"/>
-            </svg>
-            <span>UltaAI</span>
-          </button>
-
-          <button type="button" class="client-area-btn" id="clientAreaBtn">Client Area</button>
-
-          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">WHY ULTRAHOST</span>
+        <h2>Engineered for high-demand workloads</h2>
+        <p>Every VPS instance runs on enterprise hardware with automated backups and instant scaling.</p>
       </div>
 
-      <!-- Mobile Drawer -->
-      <div class="mobile-drawer" id="mobileDrawer">
-        <div class="mobile-drawer-links">
-          <a href="#" data-action="Domains">Domains</a>
-          <a href="#" data-action="Hosting & Servers">Hosting &amp; Servers</a>
-          <a href="#" data-action="Build">Build</a>
-          <a href="#" data-action="AI Services">AI Services</a>
-          <a href="#" data-action="Solutions">Solutions</a>
-          <a href="#" data-action="Partner">Partner</a>
-        </div>
-        <div class="mobile-drawer-footer">
-          <a href="#" data-modal="contact">Contact Us</a>
-          <a href="#" data-modal="kb">Knowledge Base</a>
-        </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="icon-box">⚡</div>
+          <h3>Enterprise NVMe Storage</h3>
+          <p>High-IOPS NVMe SSDs eliminate storage bottlenecks for databases, APIs, and high-traffic stores.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-box">🛡️</div>
+          <h3>Always-On DDoS Mitigation</h3>
+          <p>Multi-layered network protection filters malicious traffic before it impacts your virtual server.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-box">📸</div>
+          <h3>Instant Snapshots &amp; Backups</h3>
+          <p>Take full server snapshots in seconds or roll back configurations safely prior to updates.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-box">🌐</div>
+          <h3>Global Low-Latency Locations</h3>
+          <p>Deploy close to your users across North America, Europe, and Asia with 99.99% uptime SLA.</p>
+        </article>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <main class="hero-section">
-      <div class="container hero-grid">
-        <!-- Left Column -->
-        <div class="hero-content">
-          <div class="ai-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="#6366F1"/>
-              <path d="M19 2L19.7 4.3L22 5L19.7 5.7L19 8L18.3 5.7L16 5L18.3 4.3L19 2Z" fill="#818CF8"/>
-            </svg>
-            <span>AI Powered</span>
-          </div>
+  <!-- VPS Plans Section -->
+  <section class="section section-alt" id="plans">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">TRANSPARENT PRICING</span>
+        <h2>Choose your VPS plan</h2>
+        <p>Flash sale pricing applied automatically. Upgrade resources anytime with zero downtime.</p>
+      </div>
 
-          <h1 class="hero-title">VPS hosting built for<br />extreme speed</h1>
-
-          <p class="hero-subtitle">
-            Experience up to 20x faster page loads with dedicated Enterprise NVMe storage and ultra-low latency.
-          </p>
-
-          <!-- Pricing Row -->
-          <div class="pricing-row">
-            <span class="price-from">From</span>
-            <span class="price-amount" id="heroPrice">$5.52</span>
-            <span class="price-period">/mo</span>
-            <span class="save-badge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                <path d="M20.59 13.41L13.42 20.58C13.05 20.95 12.55 21.16 12.02 21.16C11.49 21.16 10.99 20.95 10.62 20.58L2 12V2H12L20.59 10.59C21.37 11.37 21.37 12.63 20.59 13.41Z" fill="currentColor"/>
-                <circle cx="7" cy="7" r="1.5" fill="#1E293B"/>
-              </svg>
-              Save 40%
-            </span>
-          </div>
-
-          <!-- CTA Buttons -->
-          <div class="cta-group">
-            <button type="button" class="btn-primary" id="viewPlansBtn">
-              <span>View VPS Plans</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-
-            <button type="button" class="btn-secondary" id="riskFreeBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Get started risk-free</span>
-            </button>
-          </div>
-
-          <!-- Feature Checklist -->
-          <ul class="feature-list">
-            <li>
-              <span class="check-seal">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L14.4 4.2L17.6 3.8L18.8 6.8L21.6 8.4L21 11.6L22.6 14.4L20.4 16.8L20.4 20L17.2 20.8L15.2 23.4L12 22.2L8.8 23.4L6.8 20.8L3.6 20L3.6 16.8L1.4 14.4L3 11.6L2.4 8.4L5.2 6.8L6.4 3.8L9.6 4.2L12 2Z" fill="#60A5FA"/>
-                  <path d="M8.5 12.2L10.8 14.5L15.5 9.8" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span>99.99% uptime guarantee</span>
-            </li>
-            <li>
-              <span class="check-seal">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L14.4 4.2L17.6 3.8L18.8 6.8L21.6 8.4L21 11.6L22.6 14.4L20.4 16.8L20.4 20L17.2 20.8L15.2 23.4L12 22.2L8.8 23.4L6.8 20.8L3.6 20L3.6 16.8L1.4 14.4L3 11.6L2.4 8.4L5.2 6.8L6.4 3.8L9.6 4.2L12 2Z" fill="#60A5FA"/>
-                  <path d="M8.5 12.2L10.8 14.5L15.5 9.8" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span>Free real-time snapshots</span>
-            </li>
-            <li>
-              <span class="check-seal">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L14.4 4.2L17.6 3.8L18.8 6.8L21.6 8.4L21 11.6L22.6 14.4L20.4 16.8L20.4 20L17.2 20.8L15.2 23.4L12 22.2L8.8 23.4L6.8 20.8L3.6 20L3.6 16.8L1.4 14.4L3 11.6L2.4 8.4L5.2 6.8L6.4 3.8L9.6 4.2L12 2Z" fill="#60A5FA"/>
-                  <path d="M8.5 12.2L10.8 14.5L15.5 9.8" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span>Free DDoS protection</span>
-            </li>
+      <div class="plans-grid">
+        <article class="plan-card">
+          <h3>VPS Basic</h3>
+          <p class="plan-desc">Ideal for blogs, staging apps, and lightweight services.</p>
+          <div class="plan-price">$5.52<span>/mo</span></div>
+          <ul class="plan-specs">
+            <li>✓ 1 vCPU Core</li>
+            <li>✓ 2 GB DDR5 RAM</li>
+            <li>✓ 30 GB NVMe SSD</li>
+            <li>✓ 2 TB Bandwidth</li>
           </ul>
+          <button type="button" class="btn btn-outline full-width select-plan-btn" data-plan="VPS Basic ($5.52/mo)">
+            Select Basic
+          </button>
+        </article>
+
+        <article class="plan-card featured">
+          <div class="popular-tag">Most Popular</div>
+          <h3>VPS Pro</h3>
+          <p class="plan-desc">Built for production web apps, Docker containers, and agencies.</p>
+          <div class="plan-price">$12.90<span>/mo</span></div>
+          <ul class="plan-specs">
+            <li>✓ 4 vCPU Cores</li>
+            <li>✓ 8 GB DDR5 RAM</li>
+            <li>✓ 100 GB NVMe SSD</li>
+            <li>✓ 5 TB Bandwidth</li>
+          </ul>
+          <button type="button" class="btn btn-primary full-width select-plan-btn" data-plan="VPS Pro ($12.90/mo)">
+            Select Pro
+          </button>
+        </article>
+
+        <article class="plan-card">
+          <h3>VPS Scale</h3>
+          <p class="plan-desc">High-memory compute for SaaS platforms and busy databases.</p>
+          <div class="plan-price">$24.50<span>/mo</span></div>
+          <ul class="plan-specs">
+            <li>✓ 8 vCPU Cores</li>
+            <li>✓ 16 GB DDR5 RAM</li>
+            <li>✓ 200 GB NVMe SSD</li>
+            <li>✓ Unlimited Bandwidth</li>
+          </ul>
+          <button type="button" class="btn btn-outline full-width select-plan-btn" data-plan="VPS Scale ($24.50/mo)">
+            Select Scale
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance & FAQ Section -->
+  <section class="section" id="performance">
+    <div class="container">
+      <div class="perf-banner">
+        <div>
+          <h3>Ready to launch in under 60 seconds?</h3>
+          <p>Deploy your preferred OS image with full root access and 24/7 engineering support.</p>
         </div>
+        <button type="button" class="btn btn-primary btn-lg" id="bannerDeployBtn">Deploy VPS Now →</button>
+      </div>
 
-        <!-- Right Column: Bento Metric Cards -->
-        <div class="bento-grid">
-          <!-- Left Stack of Bento -->
-          <div class="bento-col bento-col-left">
-            <!-- Card 1: Server Load Live -->
-            <div class="bento-card card-server-load" id="serverLoadCard" title="Click to simulate live load">
-              <div class="card-grid-bg"></div>
-              <div class="card-header-status">
-                <span class="live-dot-wrap">
-                  <span class="live-dot"></span>
-                </span>
-                <span class="status-label">Server Load Live</span>
-              </div>
-              <div class="cpu-metric">
-                <strong id="cpuPercent">12%</strong>
-                <span>avg CPU</span>
-              </div>
-              <div class="sparkline-wrap">
-                <svg viewBox="0 0 220 75" fill="none" xmlns="http://www.w3.org/2000/svg" class="sparkline-svg">
-                  <defs>
-                    <linearGradient id="cpuAreaGrad" x1="110" y1="10" x2="110" y2="75" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.32"/>
-                      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0"/>
-                    </linearGradient>
-                  </defs>
-                  <path id="cpuAreaPath" d="M0 68 C25 68, 45 66, 65 55 C85 44, 90 25, 112 28 C132 31, 140 33, 152 20 C163 9, 173 25, 188 22 C202 19, 212 10, 220 4 L220 75 L0 75 Z" fill="url(#cpuAreaGrad)"/>
-                  <path id="cpuLinePath" d="M0 68 C25 68, 45 66, 65 55 C85 44, 90 25, 112 28 C132 31, 140 33, 152 20 C163 9, 173 25, 188 22 C202 19, 212 10, 220 4" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Card 2: AMD vCPU -->
-            <div class="bento-card card-amd">
-              <div class="card-grid-bg"></div>
-              <div class="amd-logo-row">
-                <span class="amd-word">AMD</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 4H20V20L15.5 15.5V8.5H8.5L4 4Z" fill="#1E293B"/>
-                  <path d="M4 13.5V20H10.5L14 16.5H8.5V11L4 13.5Z" fill="#1E293B"/>
-                </svg>
-              </div>
-              <div class="amd-spec">vCPU 4.2 Gz</div>
-            </div>
+      <div class="faq-block" id="faq">
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Do I get full root access and custom OS choices?</span>
+            <span class="faq-sign">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Every VPS includes full root/administrator access and supports Ubuntu, Debian, AlmaLinux, Rocky Linux, and Windows Server.</p>
           </div>
-
-          <!-- Right Stack of Bento -->
-          <div class="bento-col bento-col-right">
-            <!-- Card 3: One-Click App Stack -->
-            <div class="bento-card card-apps">
-              <div class="card-grid-bg"></div>
-              <div class="app-icons-row">
-                <button type="button" class="app-icon-circle" data-app="VS Code Server" title="VS Code Server">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M17.5 2L8 10.5L4 7.5L2 8.8L6.2 12L2 15.2L4 16.5L8 13.5L17.5 22L22 19.8V4.2L17.5 2ZM17.5 16.2L11.8 12L17.5 7.8V16.2Z" fill="#007ACC"/>
-                  </svg>
-                </button>
-
-                <button type="button" class="app-icon-circle" data-app="Git Deployment" title="Git Deployment">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M21.6 11.2L12.8 2.4C12.3 1.9 11.6 1.9 11.1 2.4L9.2 4.3L11.5 6.6C12 6.4 12.6 6.5 13 6.9C13.4 7.3 13.5 7.9 13.3 8.4L15.5 10.6C16 10.4 16.6 10.5 17 10.9C17.6 11.5 17.6 12.4 17 13C16.4 13.6 15.5 13.6 14.9 13C14.5 12.6 14.4 12 14.6 11.5L12.5 9.4V15C12.7 15.1 12.9 15.2 13 15.4C13.6 16 13.6 16.9 13 17.5C12.4 18.1 11.5 18.1 10.9 17.5C10.3 16.9 10.3 16 10.9 15.4C11.1 15.2 11.3 15.1 11.5 15V9.3C11.3 9.2 11.1 9.1 10.9 8.9C10.5 8.5 10.4 7.9 10.6 7.4L8.3 5.1L2.4 11C1.9 11.5 1.9 12.2 2.4 12.7L11.2 21.5C11.7 22 12.4 22 12.9 21.5L21.6 12.8C22.1 12.3 22.1 11.6 21.6 11.2Z" fill="#F05032"/>
-                  </svg>
-                </button>
-
-                <button type="button" class="app-icon-circle" data-app="Ubuntu Linux" title="Ubuntu Linux">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="9" fill="#E95420"/>
-                    <circle cx="12" cy="12" r="4" stroke="white" stroke-width="1.6"/>
-                    <circle cx="12" cy="6.2" r="1.3" fill="white"/>
-                    <circle cx="7" cy="14.8" r="1.3" fill="white"/>
-                    <circle cx="17" cy="14.8" r="1.3" fill="white"/>
-                  </svg>
-                </button>
-
-                <button type="button" class="app-icon-circle active" data-app="1-Click Deploy" title="1-Click Deploy">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="7" fill="#3B82F6"/>
-                    <circle cx="12" cy="12" r="2.2" fill="white"/>
-                  </svg>
-                  <!-- Pointer Arrow -->
-                  <svg class="cursor-pointer" width="14" height="14" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 3L19 12L12 14L9 21L5 3Z" fill="#3B82F6" stroke="white" stroke-width="1.5"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Card 4: 99.99% Uptime Gauge -->
-            <div class="bento-card card-uptime">
-              <div class="card-grid-bg"></div>
-              <div class="gauge-wrapper">
-                <svg viewBox="0 0 180 105" class="gauge-svg">
-                  <!-- Background Track -->
-                  <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="#E2E8F0" stroke-width="12" stroke-linecap="butt"/>
-                  <!-- Active Blue Arc (~92%) -->
-                  <path d="M 20 90 A 70 70 0 0 1 157 74" fill="none" stroke="#3B82F6" stroke-width="12" stroke-linecap="butt"/>
-                </svg>
-                <div class="gauge-bolt">
-                  <svg width="22" height="26" viewBox="0 0 24 24" fill="none">
-                    <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" fill="#3B82F6"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="uptime-caption"><strong>99.99%</strong> Uptime</div>
-              <div class="uptime-title">Build For Speed</div>
-            </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Can I scale my CPU, RAM, or NVMe storage later?</span>
+            <span class="faq-sign">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, you can upgrade your plan as your traffic grows while keeping your IP address and existing data intact.</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Bottom Social Proof Trust Bar -->
-      <div class="trust-footer">
-        <div class="container trust-inner">
-          <div class="trust-main">
-            <span class="trust-say">Our customers say</span>
-            <strong class="trust-excellent">Excellent</strong>
-          </div>
-
-          <span class="trust-divider"></span>
-
-          <div class="trust-stars" aria-label="4.9 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-          </div>
-
-          <div class="trust-reviews">
-            4.9 out of 5 stars based on <strong>1,446 reviews</strong>
-          </div>
-
-          <span class="trust-divider"></span>
-
-          <div class="hostadvice-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M4 17L10 5L14 13L18 8L21 17H4Z" fill="#F97316"/>
-              <circle cx="15" cy="6" r="2.5" fill="#10B981"/>
-            </svg>
-            <span><strong>host</strong>advice</span>
-          </div>
-        </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="yearSpan"></span> Ultahost. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#plans">VPS Plans</a>
+        <a href="#faq">FAQ</a>
       </div>
-    </main>
-  </div>
+    </div>
+  </footer>
 
-  <!-- Interactive Modal for Working Buttons -->
+  <!-- Modal -->
   <div class="modal-backdrop" id="actionModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
-      <div class="modal-badge" id="modalBadge">Ultahost VPS</div>
-      <h2 id="modalTitle">VPS Hosting Plans</h2>
-      <p id="modalDesc">Choose your high-speed NVMe VPS server configuration.</p>
-      <div id="modalBody" class="modal-body-content"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <h3 id="modalTitle">Get Started with Ultahost</h3>
+      <p id="modalSubtitle">Enter your email and we will send your instant VPS setup link.</p>
+      <form id="modalForm">
+        <label class="field-label" for="userEmail">Work or Personal Email</label>
+        <input type="email" id="userEmail" class="field-input" placeholder="you@example.com" required />
+        <label class="field-label" for="selectedPlanInput">Selected Plan</label>
+        <input type="text" id="selectedPlanInput" class="field-input" value="VPS Pro ($12.90/mo)" />
+        <button type="submit" class="btn btn-primary full-width btn-lg" id="modalSubmitBtn">
+          Continue
+        </button>
+      </form>
+      <div class="modal-success" id="modalSuccess" hidden>
+        <p>✓ Request received! Check your inbox for next steps.</p>
+      </div>
     </div>
   </div>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toastMsg"></div>
 
   <script src="script.js"></script>
 </body>
